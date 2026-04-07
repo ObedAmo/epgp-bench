@@ -11,7 +11,8 @@ authors = [
 dependencies = [
     "numpy",
     "scipy",
-    "matplotlib"
+    "matplotlib",
+    "h5py",
 ]
 
 [build-system]
@@ -20,3 +21,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/epgpbench"]
+
+[project.scripts]
+epgpbench-reference = "epgpbench.cli.gen_reference:main"
