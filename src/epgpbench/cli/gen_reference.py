@@ -70,7 +70,11 @@ def _load(args) -> None:
     ic = _make_ic(args.ic)
     manager = ReferenceSolutionManager(cache_dir=args.cache_dir, verbose=True)
     try:
-        _, meta = manager.load(ic=ic, n_grid=args.n_grid)
+        _, meta = manager.load(
+            ic=ic,
+            n_grid=args.n_grid,
+            use_taylor_init=args.taylor_init,
+        )
         print(f"  solve_time : {meta.solve_time:.2f}s")
         print(f"  file_size  : {meta.file_size_mb:.1f} MB")
     except FileNotFoundError as e:
@@ -129,6 +133,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("load", help="Load and inspect a cached reference solution.")
     p.add_argument("--ic", type=str, required=True, choices=list(_IC_MAP))
     p.add_argument("--n_grid", type=int, required=True)
+    p.add_argument("--taylor-init", action="store_true",
+                   help="Load the Taylor-initialized cache variant.")
     p.add_argument("--cache_dir", type=str, default="cache")
     p.set_defaults(func=_load)
  

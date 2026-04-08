@@ -34,6 +34,7 @@ class ReferenceMetaData:
     solve_time: float
     n_time_steps: int
     n_nodes: int
+    use_taylor_init: bool
     file_path: str
     file_size_mb: float
 
@@ -58,9 +59,14 @@ class ReferenceSolutionManager:
         self.verbose = verbose
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def exists(self, ic: BaseIC, n_grid: int) -> bool:
+    def exists(
+        self,
+        ic: BaseIC,
+        n_grid: int,
+        use_taylor_init: bool = False,
+    ) -> bool:
         """Return True if a cache solution exists for these parameters."""
-        return self._filepath(ic.name, n_grid).exists()
+        return self._filepath(ic.name, n_grid, use_taylor_init).exists()
     
     def generate(
         self,
@@ -103,7 +109,7 @@ class ReferenceSolutionManager:
         Path
             Path to the HDF5 cache file.
         """
-        filepath = self._filepath(ic.name, n_grid)
+        filepath = self._filepath(ic.name, n_grid, use_taylor_init)
 
         if filepath.exists() and not overwrite:
             self._log(f"Cache hit: {filepath} (use overwrite=True to regenerate)")
@@ -122,7 +128,8 @@ class ReferenceSolutionManager:
 
         self._log(
             f"Generating reference: ic={ic.name}, n={n_grid}, "
-            f"T={T}, c={c}, dt={dt_adj:.2e}, CFL={cfl:.4f}"
+            f"T={T}, c={c}, dt={dt_adj:.2e}, CFL={cfl:.4f}, "
+            f"taylor_init={use_taylor_init}"
         )
 
         start = time.time()
@@ -144,6 +151,7 @@ class ReferenceSolutionManager:
             n_grid,
             cfl,
             elapsed,
+            use_taylor_init,
         )
         
         size_mb = filepath.stat().st_size / (1024 * 1024)
@@ -156,6 +164,7 @@ class ReferenceSolutionManager:
         self,
         ic: BaseIC,
         n_grid: int,
+        use_taylor_init: bool = False,
     ) -> tuple[FEMResult, ReferenceMetaData]:
         """
         Load a cached reference solution.
@@ -179,7 +188,7 @@ class ReferenceSolutionManager:
         FileNotFoundError
             If no cached file exists for these parameters.
         """
-        filepath = self._filepath(ic.name, n_grid)
+        filepath = self._filepath(ic.name, n_grid, use_taylor_init)
  
         if not filepath.exists():
             raise FileNotFoundError(
@@ -192,7 +201,8 @@ class ReferenceSolutionManager:
  
         self._log(
             f"  n={meta.n_grid}, dt={meta.dt:.2e}, "
-            f"CFL={meta.cfl:.4f}, steps={meta.n_time_steps}, "
+            f"CFL={meta.cfl:.4f}, taylor_init={meta.use_taylor_init}, "
+            f"steps={meta.n_time_steps}, "
             f"nodes={meta.n_nodes}, size={meta.file_size_mb:.1f} MB"
         )
         return results, meta
@@ -235,8 +245,10 @@ class ReferenceSolutionManager:
         self,
         ic_name: str,
         n_grid: int,
+        use_taylor_init: bool = False,
     ) -> Path:
-        fname = f"wave2d_ref_{ic_name}_n{n_grid}.h5"
+        suffix = "_taylor" if use_taylor_init else ""
+        fname = f"wave2d_ref_{ic_name}_n{n_grid}{suffix}.h5"
         return self.cache_dir / fname
     
     def _log(self, msg: str) -> None:
@@ -250,7 +262,8 @@ class ReferenceSolutionManager:
         ic_name: str,
         n_grid: int,
         cfl: float,
-        elapsed: float
+        elapsed: float,
+        use_taylor_init: bool,
     ) -> None:
         """Persist an FEMResult object to HDF5 with gzip compression."""
         opts = {"compression": "gzip", "compression_opts": 6}
@@ -267,6 +280,7 @@ class ReferenceSolutionManager:
             f.attrs["solve_time"] = elapsed
             f.attrs["n_time_steps"] = len(results.times)
             f.attrs["n_nodes"] = results.mesh.n_nodes
+            f.attrs["use_taylor_init"] = use_taylor_init
  
             # Solution arrays
             f.create_dataset("coefs", data=coefs, **opts)
@@ -296,6 +310,7 @@ class ReferenceSolutionManager:
                 solve_time=float(f.attrs["solve_time"]),
                 n_time_steps=int(f.attrs["n_time_steps"]),
                 n_nodes=int(f.attrs["n_nodes"]),
+                use_taylor_init=bool(f.attrs.get("use_taylor_init", False)),
                 file_path=str(filepath),
                 file_size_mb=filepath.stat().st_size / (1024 * 1024),
             )
