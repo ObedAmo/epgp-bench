@@ -80,7 +80,7 @@ class FEMResult:
         )
     
 
-class Wave2DFEMSolver:
+class CNFEMWave2DSolver:
     """
     Finite element solver for the 2D wave equation using Crank-Nicolson
     time integration.
@@ -132,7 +132,7 @@ class Wave2DFEMSolver:
         v0_func: Optional[Callable[[float, float], float]] = None,
         source_func: Optional[Callable[[float, float, float], float]] = None,
         target_func: Optional[Callable[[float, float, float, float], float]] = None,
-    ) -> Wave2DFEMSolver:
+    ) -> CNFEMWave2DSolver:
         """
         Solve the 2D wave equation over [0, T].
  
@@ -155,7 +155,7 @@ class Wave2DFEMSolver:
             Enables method chaining: solver.solve(...).get_results().
         """
         if self.verbose:
-            print(f"Wave2DFEMSolver: n={self.n}, c={self.wave_speed}, "
+            print(f"CNFEMWave2DSolver: n={self.n}, c={self.wave_speed}, "
                   f"dt={self.dt}, T={total_time}")
             
         # --- Mesh and assembly ---
@@ -250,7 +250,7 @@ class Wave2DFEMSolver:
     def __repr__(self):
         solved = self.results is not None
         return (
-            f"Wave2DFEMSolver("
+            f"CNFEMWave2DSolver("
             f"n={self.n}, "
             f"wave_speed={self.wave_speed}, "
             f"dt={self.dt}, "
@@ -352,7 +352,7 @@ if __name__ == "__main__":
     def u_exact(x, y, t, c):
         return np.sin(np.pi * x) * np.sin(np.pi * y) * np.cos(np.sqrt(2) * np.pi * c * t)
     
-    solver = Wave2DFEMSolver(
+    solver = CNFEMWave2DSolver(
         n=20,
         wave_speed=1.0,
         dt=0.01,

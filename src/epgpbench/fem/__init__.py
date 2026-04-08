@@ -15,7 +15,7 @@ from .metrics import (
     compute_l2_norm,
     evaluate_at_nodes
 )
-from .solver import Wave2DFEMSolver, FEMResult
+from .solver import CNFEMWave2DSolver, FEMResult
 
 __all__ = [
     "MeshData",
@@ -28,6 +28,6 @@ __all__ = [
     "compute_energy",
     "compute_l2_norm",
     "evaluate_at_nodes",
-    "Wave2DFEMSolver",
+    "CNFEMWave2DSolver",
     "FEMResult"
 ]

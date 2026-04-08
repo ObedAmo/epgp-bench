@@ -13,7 +13,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from .fem import Wave2DFEMSolver, FEMResult
+from .fem import CNFEMWave2DSolver, FEMResult
 from .initial_conditions import BaseIC
 
 
@@ -126,7 +126,7 @@ class ReferenceSolutionManager:
         )
 
         start = time.time()
-        solver = Wave2DFEMSolver(
+        solver = CNFEMWave2DSolver(
             n=n_grid,
             wave_speed=c,
             dt=dt_adj,

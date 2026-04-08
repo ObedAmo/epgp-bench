@@ -2,7 +2,7 @@
 Initial conditions for 2D wave equation benchmark.
 
 Each class is callable as f(x, y), making it a drop-in for the u0_func
-argument of Wave2DFEMSolver.solve() and the B-EPGP fitting routines.
+argument of CNFEMWave2DSolver.solve() and the B-EPGP fitting routines.
 The two paper cases are PolynomialIC and MollifierIC. GaussianPulseIC
 and CosineBellIC are included for exploratory use.
 """
