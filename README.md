@@ -43,3 +43,17 @@ epgpbench-figures animate --ic polynomial --mode 2d
 
 Convenience shell scripts are also available under `scripts/` for quick,
 high-resolution, and animation workflows.
+
+## Scripts
+
+```bash
+scripts/run_quick.sh
+IC=mollifier scripts/run_quick.sh
+IC=polynomial scripts/run_highres.sh
+IC=mollifier ANIMATION_MODE=3d scripts/run_animation.sh
+IC=polynomial N_FREQ=15 N_SAMPLES=1000 scripts/run_case.sh
+```
+
+The helper scripts are wrappers around `scripts/run_case.sh`, which
+can be customized with environment variables such as `IC`, `N_FREQ`,
+`N_SAMPLES`, `N_GRID_REF`, `RUN_SNAPSHOTS`, and `RUN_ANIMATION`.
