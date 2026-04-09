@@ -14,6 +14,7 @@ dependencies = [
     "matplotlib",
     "h5py",
     "joblib",
+    "pillow",
     "tqdm",
 ]
 
@@ -27,3 +28,4 @@ packages = ["src/epgpbench"]
 [project.scripts]
 epgpbench-reference = "epgpbench.cli.gen_reference:main"
 epgpbench-benchmark = "epgpbench.cli.benchmark:main"
+epgpbench-figures = "epgpbench.cli.figures:main"
