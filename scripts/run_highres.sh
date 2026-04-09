@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+IC="${IC:-polynomial}"
+N_FREQ="${N_FREQ:-40}"
+N_SAMPLES="${N_SAMPLES:-5000}"
+N_GRID_REF="${N_GRID_REF:-400}"
+GCV_METHOD="${GCV_METHOD:-adaptive}"
+SNAPSHOT_MODE="${SNAPSHOT_MODE:-2d}"
+RUN_BENCHMARK="${RUN_BENCHMARK:-1}"
+RUN_SNAPSHOTS="${RUN_SNAPSHOTS:-1}"
+RUN_ANIMATION="${RUN_ANIMATION:-0}"
+SAVE_SNAPSHOTS="${SAVE_SNAPSHOTS:-1}"
+
+"$(dirname "$0")/run_case.sh"

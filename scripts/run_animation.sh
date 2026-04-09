@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+IC="${IC:-polynomial}"
+N_FREQ="${N_FREQ:-10}"
+N_SAMPLES="${N_SAMPLES:-1000}"
+N_GRID_REF="${N_GRID_REF:-100}"
+GCV_METHOD="${GCV_METHOD:-adaptive}"
+RUN_BENCHMARK="${RUN_BENCHMARK:-1}"
+RUN_SNAPSHOTS="${RUN_SNAPSHOTS:-0}"
+RUN_ANIMATION="${RUN_ANIMATION:-1}"
+ANIMATION_MODE="${ANIMATION_MODE:-2d}"
+N_FRAMES="${N_FRAMES:-50}"
+FPS="${FPS:-8}"
+AZIMUTH_RANGE="${AZIMUTH_RANGE:-0.0}"
+
+"$(dirname "$0")/run_case.sh"
